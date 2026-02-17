@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-jose[cryptography]
+python-multipart
+pwdlib[argon2]
+bcrypt
+chromadb
+sentence-transformers
+PyPDF2
+langchain-text-splitters
+openai
+pyrate-limiter
