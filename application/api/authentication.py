@@ -56,13 +56,10 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
     if not user:
         raise credentials_exception
 
-    try:
-        limiter.try_acquire(user.id)
-    except Exception as exc:
-        if "Rate limit exceeded" in str(exc):
-            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                                detail="Rate limit exceeded. Please slow down.")
-        else:
-            raise
+    if not limiter.try_acquire(user.id, blocking=False):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Rate limit exceeded. Please slow down.",
+        )
 
     return user
