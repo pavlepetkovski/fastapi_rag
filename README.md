@@ -34,8 +34,8 @@ source {fast_api_venv_name}/bin/activate
 pip install -r requirements.txt
 ```
 To run the FastAPI locally app use the following command:
-```angular2html
-uvicorn app.main:app
+```
+uvicorn application.main:app
 ```
 and you can access the API at the following url http://127.0.0.1:8000,
 
