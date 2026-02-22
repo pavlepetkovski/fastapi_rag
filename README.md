@@ -77,6 +77,7 @@ The Fast API app has only 4 endpoints and they are the following
 2. /token takes "username" and "password" and returns JWT token on success
 
 in order to access the following endpoints user needs to be authenticated
+
 3. /documents/upload takes a pdf file as an input and chunks it and stores it in the VectorDB
 4. /ask takes "question" and "top_k" and returns an answer based on the documents that user has uploaded. It also retuns the NamedEntities that the model has identified
 
