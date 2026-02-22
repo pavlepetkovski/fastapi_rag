@@ -1,1 +1,5 @@
+mlruns
+mlflow.db
+streamlit_venv
+venv
 .env

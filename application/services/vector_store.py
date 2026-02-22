@@ -1,12 +1,13 @@
 from chromadb import Client
-from chromadb.config import Settings
 from application.services.embedding import MyEmbeddingFunction
+from application.core.config import get_embedding_model_name_and_version
+from application.utils.mlflow_helper import load_sentence_transformer_from_mlflow
 
 
 class VectorStoreManager:
-    def __init__(self):
+    def __init__(self, embedding_model):
         self.client = Client()
-        self.embedding_function = MyEmbeddingFunction()
+        self.embedding_function = MyEmbeddingFunction(embedding_model)
 
     def get_collection(self, user_id: int):
         collection_name = f"user_{user_id}"
@@ -31,4 +32,6 @@ class VectorStoreManager:
         return "\n\n".join(chunks)
 
 
-vector_store = VectorStoreManager()
+model_name, version = get_embedding_model_name_and_version()
+sentence_transformer = load_sentence_transformer_from_mlflow(model_name, version)
+vector_store = VectorStoreManager(sentence_transformer)

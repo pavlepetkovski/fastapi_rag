@@ -1,0 +1,20 @@
+models:
+  embeding:
+    name: embedding_model
+    version: latest
+  ner:
+    name: ner_model
+    version: latest
+    exclude_entity_labels:
+      - CARDINAL
+      - ORDINAL
+  openai:
+    name: gpt-4.1
+    max_tokens: 500
+    temperature: 0.1
+prompts:
+  rag_prompt:
+    name: rag_qa_prompt
+    version: latest
+rate_limiter:
+  requests_per_minute: 20
